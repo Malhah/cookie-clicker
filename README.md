@@ -1,154 +1,173 @@
-# Cookie Clicker Game
+# 🍪 Cookie Clicker – DevOps Project
 
-A simple Cookie Clicker-style incremental game built with HTML, CSS, and JavaScript.
+## Overview
 
-## Features
+This project is a simple Cookie Clicker web game used as a **DevOps practice project**.
 
-- **Click the Cookie**: Click the cookie button to earn cookies
-- **Upgrade System**: Purchase upgrades to increase your cookie production
-- **Auto-Generation**: Buy auto-clickers and grandmas for passive income
-- **Visual Feedback**: Click animations and hover effects
-- **Save System**: Game automatically saves progress every 10 seconds
-- **Responsive Design**: Works on desktop and mobile devices
+The goal is not just the game itself, but to demonstrate how to:
 
-## How to Play
+* Containerize an application using Docker
+* Run it locally using Docker Compose
+* Automate build & deployment using Jenkins
 
-1. Click the cookie button to earn cookies
-2. Use cookies to buy upgrades:
-   - **Stronger Click**: Increases click power by 1
-   - **Auto Clicker**: Generates 1 cookie per second
-   - **Grandma**: Generates 5 cookies per second
-3. Watch your cookie count grow automatically
-4. Your progress is saved automatically
+---
 
-## Game Mechanics
+## Architecture
 
-- **Click Power**: Number of cookies earned per click
-- **Cookies Per Second**: Passive income from auto-generators
-- **Upgrade Costs**: Each upgrade becomes more expensive as you purchase more
-- **Cost Multiplier**: Upgrade costs increase by 1.5x after each purchase
+```text
+Code → Docker → Docker Compose → Jenkins → Deployment
+```
 
-## File Structure
+Flow:
+
+1. Code is pushed to GitHub
+2. Jenkins pulls the latest version
+3. Jenkins builds a Docker image
+4. Jenkins deploys a container automatically
+
+---
+
+## Tech Stack
+
+* HTML / CSS / JavaScript (frontend app)
+* Docker (containerization)
+* Docker Compose (local multi-container setup)
+* Nginx (serving the app)
+* Jenkins (CI/CD pipeline)
+
+---
+
+## How to Run Locally (Docker)
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Malhah/cookie-clicker.git
+cd cookie-clicker
+```
+
+### 2. Run with Docker Compose
+
+```bash
+docker compose up --build
+```
+
+### 3. Open in browser
+
+```text
+http://localhost:8081
+```
+
+---
+
+## Jenkins CI/CD Pipeline
+
+The project includes a Jenkins pipeline that automates deployment.
+
+### Pipeline Stages:
+
+1. **Checkout** – Pull code from GitHub
+2. **Build** – Build Docker image
+3. **Stop Old Container** – Clean previous deployment
+4. **Deploy** – Run new container
+
+### After Jenkins Build:
+
+```text
+http://localhost:8082
+```
+
+========> Every build redeploys the latest version automatically <========
+
+---
+
+## Docker Setup
+
+The app is served using **Nginx inside a container**.
+
+### Key Points:
+
+* Static frontend → no backend needed
+* Nginx serves files from `/usr/share/nginx/html`
+* Port mapping:
+
+  * `8081` → manual Docker run
+  * `8082` → Jenkins deployment
+
+---
+
+## Project Structure
 
 ```
 cookie-clicker/
-├── index.html      # Main HTML structure
-├── style.css       # Styling and animations
-├── script.js       # Game logic and mechanics
-└── README.md       # This file
+├── index.html
+├── style.css
+├── script.js
+├── Dockerfile
+├── docker-compose.yml
+├── Jenkinsfile
+└── nginx.conf
 ```
 
-## Running the Game
+---
 
-1. Open `index.html` in a web browser
-2. No additional setup required - runs entirely in the browser
+## What I Learned
 
-## Development Notes
+* Difference between **building vs running containers**
+* How Docker networking and ports work
+* Why CI/CD pipelines automate real workflows
+* Debugging real issues:
 
-This game is designed as a simple foundation for practicing DevOps projects. The code is modular and easy to extend with additional features like:
-- More upgrade types
-- Achievements system
-- Statistics tracking
-- Multiplayer features
-- Backend integration
+  * Port conflicts
+  * Docker build failures
+  * Jenkins branch issues
+* Difference between:
 
-## Browser Compatibility
+  * Manual deployment
+  * Automated deployment (Jenkins)
 
-- Chrome/Chromium (recommended)
-- Firefox
-- Safari
-- Edge
+---
 
-## CI/CD Pipeline
+## Challenges
 
-This project includes a comprehensive CI/CD pipeline using GitHub Actions:
+* Docker build errors (`npm ci`, missing dependencies)
+* Port conflicts (8080 / 8081 / 8082)
+* Jenkins pulling wrong branch (`master` vs `main`)
+* Git permissions between different accounts
 
-### 🔄 Continuous Integration (CI)
+---
 
-**Code Quality Checks** (`.github/workflows/ci.yml`):
-- **HTML Linting**: Validates HTML structure and best practices
-- **JavaScript Linting**: ESLint for code quality and consistency
-- **CSS Linting**: StyleLint for CSS standards compliance
-- **Security Scanning**: Trivy vulnerability scanner
+## Future Improvements
 
-**Automated Testing** (`.github/workflows/test.yml`):
-- **Unit Tests**: Jest testing framework with jsdom
-- **Coverage Reports**: Code coverage with Codecov integration
-- **Test Environment**: Automated setup and teardown
+* Push Docker image to Docker Hub
+* Add automated tests in pipeline
+* Deploy to Kubernetes instead of Docker run
+* Add monitoring (Prometheus / Grafana)
 
-### 🚀 Continuous Deployment (CD)
+---
 
-**GitHub Pages Deployment** (`.github/workflows/deploy.yml`):
-- **Automatic Deployment**: Deploys to GitHub Pages on main branch pushes
-- **Build Optimization**: Optimizes assets for production
-- **Rollback Support**: Easy rollback through GitHub Pages settings
+## 🎮 Game Info
 
-**Docker Containerization** (`.github/workflows/docker.yml`):
-- **Multi-stage Builds**: Optimized Docker images
-- **Registry Push**: Automatic push to GitHub Container Registry
-- **Security Scanning**: Container vulnerability scanning
-- **Tag Management**: Semantic versioning support
+Basic Cookie Clicker mechanics:
 
-### 🐳 Docker Support
+* Click to earn cookies
+* Buy upgrades for passive income
+* Auto-save every few seconds
 
-**Local Development**:
+Run without Docker:
+
 ```bash
-# Build and run locally
-docker-compose up --build
-
-# Production mode with reverse proxy
-docker-compose --profile production up
+open index.html
 ```
 
-**Container Registry**:
-- Images are automatically pushed to `ghcr.io/As0ur/cookie-clicker`
-- Tags: `latest`, branch names, semantic versions
+---
 
-### 📊 Monitoring & Observability
+## Notes
 
-**Health Checks**:
-- `/health` endpoint for container health monitoring
-- Nginx access and error logs
-- GitHub Actions workflow status
+This project focuses on **learning DevOps**, not game complexity.
 
-**Security**:
-- Automated dependency scanning
-- Container security scanning
-- Security headers in Nginx configuration
+The goal is to simulate a real pipeline:
 
-### 🔧 Setup Instructions
+> Build → Package → Deploy → Update
 
-1. **Enable GitHub Pages**:
-   - Go to repository Settings → Pages
-   - Source: Deploy from a branch
-   - Branch: main, folder: /root
-
-2. **Configure Secrets** (if needed):
-   - Repository Settings → Secrets and variables → Actions
-   - Add any required secrets for external services
-
-3. **Local Development**:
-   ```bash
-   # Clone the repository
-   git clone https://github.com/As0ur/cookie-clicker.git
-   cd cookie-clicker
-   
-   # Run locally
-   python -m http.server 8000
-   # or with Docker
-   docker-compose up
-   ```
-
-### 📈 Pipeline Triggers
-
-- **Push to main**: Runs all checks and deploys to production
-- **Pull Request**: Runs CI checks only
-- **Tags**: Creates Docker images with version tags
-- **Manual**: Workflow dispatch for manual deployments
-
-## Reset Game
-
-To reset your progress, open the browser console and run:
-```javascript
-resetGame()
-```
+---
