@@ -4,7 +4,7 @@ services:
   cookie-clicker:
     build: .
     ports:
-      - "8080:80"
+      - "8081:80"
     environment:
       - NODE_ENV=production
     healthcheck:
